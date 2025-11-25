@@ -10,6 +10,11 @@ services:
       - MYSQL_PASSWORD=ncpassword
     volumes:
       - nc-db:/var/lib/mysql
+      - ./mysql:/docker-entrypoint-initdb.d
+    networks:
+      - services
+    ports:
+      - "3306:3306"
 
   nextcloud:
     image: nextcloud:stable-apache
@@ -84,3 +89,7 @@ services:
 volumes:
   nc-db:
   nc-html:
+
+networks:
+  services:
+    driver: bridge
